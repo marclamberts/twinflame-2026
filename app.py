@@ -7,6 +7,134 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+    /* Warm background */
+    .stApp {
+        background: linear-gradient(135deg, #1a0a00 0%, #2d1200 40%, #1a0a00 100%);
+        color: #f5e6d3;
+    }
+
+    /* Main content area */
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    /* Title */
+    h1 {
+        font-size: 3rem !important;
+        font-weight: 800 !important;
+        background: linear-gradient(90deg, #ff8c42, #ffb347, #e05c00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -1px;
+    }
+
+    /* Subheaders */
+    h2, h3 {
+        color: #ffb347 !important;
+    }
+
+    /* Caption */
+    .stCaption {
+        color: #c8956c !important;
+        font-size: 1rem !important;
+    }
+
+    /* Metrics */
+    [data-testid="stMetric"] {
+        background: linear-gradient(135deg, #3d1c00, #5a2d00);
+        border: 1px solid #7a4010;
+        border-radius: 16px;
+        padding: 1.2rem 1.5rem;
+    }
+    [data-testid="stMetricLabel"] {
+        color: #c8956c !important;
+        font-size: 0.85rem !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    [data-testid="stMetricValue"] {
+        color: #ffb347 !important;
+        font-size: 1.8rem !important;
+        font-weight: 700 !important;
+    }
+
+    /* Search input */
+    .stTextInput input {
+        background-color: #2d1200 !important;
+        border: 1px solid #7a4010 !important;
+        border-radius: 12px !important;
+        color: #f5e6d3 !important;
+        padding: 0.75rem 1rem !important;
+        font-size: 1rem !important;
+    }
+    .stTextInput input:focus {
+        border-color: #ff8c42 !important;
+        box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.25) !important;
+    }
+    .stTextInput label {
+        color: #c8956c !important;
+    }
+
+    /* Selectbox */
+    .stSelectbox select, [data-baseweb="select"] {
+        background-color: #2d1200 !important;
+        border-color: #7a4010 !important;
+        color: #f5e6d3 !important;
+        border-radius: 12px !important;
+    }
+    .stSelectbox label {
+        color: #c8956c !important;
+    }
+
+    /* Dataframe */
+    .stDataFrame {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #7a4010 !important;
+    }
+    [data-testid="stDataFrame"] > div {
+        background-color: #2d1200 !important;
+    }
+
+    /* Divider */
+    hr {
+        border-color: #5a2d00 !important;
+        margin: 1.5rem 0 !important;
+    }
+
+    /* Now playing card */
+    .now-playing {
+        background: linear-gradient(135deg, #3d1c00, #5a2d00);
+        border: 1px solid #ff8c42;
+        border-radius: 20px;
+        padding: 2rem 2.5rem;
+        margin-top: 1rem;
+    }
+
+    /* Arc sections */
+    .arc-card {
+        background: linear-gradient(135deg, #2d1200, #3d1c00);
+        border-left: 4px solid #ff8c42;
+        border-radius: 0 12px 12px 0;
+        padding: 1rem 1.5rem;
+        margin: 0.75rem 0;
+    }
+
+    /* General text */
+    p, li {
+        color: #e8d5bf !important;
+    }
+
+    /* Strong */
+    strong {
+        color: #ffb347 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 songs = [
     ("Wish You Were Here", "Pink Floyd", "psychedelic rock"),
     ("Romeo and Juliet", "Dire Straits", "rock / storytelling"),
@@ -91,15 +219,19 @@ st.divider()
 st.subheader("Emotional Arc")
 
 st.markdown("""
-### 1. I felt you before I knew you
-Songs 1–8: cosmic longing, recognition, destiny.
-
-### 2. You saved me
-Songs 9–20: love as rescue, safety, and home.
-
-### 3. We belong to each other
-Songs 21–30: timeless love, devotion, and transcendence.
-""")
+<div class="arc-card">
+<strong>I. I felt you before I knew you</strong><br>
+<span style="color:#c8956c">Songs 1–8 · Cosmic longing, recognition, destiny</span>
+</div>
+<div class="arc-card">
+<strong>II. You saved me</strong><br>
+<span style="color:#c8956c">Songs 9–20 · Love as rescue, safety, and home</span>
+</div>
+<div class="arc-card">
+<strong>III. We belong to each other</strong><br>
+<span style="color:#c8956c">Songs 21–30 · Timeless love, devotion, and transcendence</span>
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 
@@ -111,10 +243,11 @@ selected_song = st.selectbox(
 song_row = df[df["Song"] == selected_song].iloc[0]
 
 st.markdown(f"""
-## Now playing
-### {selected_song}
-**Artist:** {song_row["Artist"]}
-**Vibe:** {song_row["Vibe"]}
-
-Search it on YouTube Music or Spotify and add it to the playlist.
-""")
+<div class="now-playing">
+    <div style="color:#c8956c; font-size:0.8rem; text-transform:uppercase; letter-spacing:2px; margin-bottom:0.5rem">▶ Now Playing</div>
+    <div style="font-size:1.8rem; font-weight:800; color:#ffb347; margin-bottom:0.25rem">{selected_song}</div>
+    <div style="font-size:1.1rem; color:#e8d5bf; margin-bottom:0.5rem">{song_row["Artist"]}</div>
+    <div style="display:inline-block; background:#5a2d00; color:#ffb347; border-radius:20px; padding:0.25rem 0.9rem; font-size:0.85rem; margin-bottom:1rem">{song_row["Vibe"]}</div>
+    <div style="color:#a07050; font-size:0.9rem">Search on YouTube Music or Spotify to add it to your playlist.</div>
+</div>
+""", unsafe_allow_html=True)
